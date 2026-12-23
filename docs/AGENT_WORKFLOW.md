@@ -84,11 +84,21 @@ review before implementation; the owner approves the smallest slice before
 
 From [roadmap.md](roadmap.md) and [STATUS.md](STATUS.md):
 
-1. Phase 0 — validate the target laptop (L460): build llama.cpp, benchmark
+1. Owner live smoke/feedback on the slice-3 TUI (`./chipflow tui ...`) and
+   lo-fi 24/7 playback; approve the quality-contract brief
+   (`docs/music-quality.md`) and tune composer/mix.
+2. Phase 0 — validate the target laptop (L460): build llama.cpp, benchmark
    candidate GGUF models (decode tok/s and RSS) into `docs/benchmarks/l460.md`,
    verify the `numpy` + `sounddevice` audio path and libxmp/openmpt playback.
-2. Phase 1 — engine MVP without LLM: stylecard loader, sample bank, composer,
-   Paula-style mixer, alias router, TUI, determinism/timing tests, WAV export.
-3. Phase 2 — LLM director (free-text prompts, live patches) + ProTracker
+3. Phase 1 — remaining engine MVP without LLM: realtime `numpy`/`sounddevice`
+   mixer + ring buffer (owner approval for dependencies), alias router, TUI
+   extras (pause/next/save, prompt), remaining styles/effects/stereo.
+4. Phase 2 — LLM director (free-text prompts, live patches) + ProTracker
    `.mod` export.
-4. Phase 3 — extra quality and optional tiny tracker-LM.
+5. Phase 3 — extra quality and optional tiny tracker-LM.
+
+Note: Phase 1 slices 1–3 (stdlib offline prototype, ADR 0002; endless raw-PCM
+pipe playback, ADR 0003; stdlib curses live-controls + load-meter TUI,
+ADR 0004) were explicitly approved before Phase 0 and are done; L460
+benchmarks, interactive real-terminal audio/visual smoke and realtime
+`numpy`/`sounddevice` audio remain unverified.

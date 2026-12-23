@@ -27,6 +27,15 @@
       "terms": [
         "ambient", "chill", "drone", "relax", "sömn", "sleep", "space", "rymden"
       ]
+    },
+    {
+      "preset": "lofi-coding",
+      "terms": [
+        "lofi", "lo-fi", "lofi hip hop", "lo-fi hip hop", "chillhop",
+        "coding music", "kodmusik", "programmeringsmusik", "study beats",
+        "studiemusik", "focus", "fokus", "beats to code to", "music for coding",
+        "musik för kodning"
+      ]
     }
   ],
   "notes": [

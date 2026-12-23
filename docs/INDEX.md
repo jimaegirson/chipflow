@@ -35,7 +35,7 @@ Last updated: 2026-12-23
 | [model-selection.md](model-selection.md) | Local LLM survey, recommendation, eval protocol, llama.cpp settings | Living |
 | [roadmap.md](roadmap.md) | Phases, acceptance criteria, open decisions, verification commands | Living |
 | [`../schema/stylecard.schema.json`](../schema/stylecard.schema.json) | Machine-readable schema for style cards | Living |
-| [`../presets/`](../presets/) | Built-in style cards (instant start): christmas, funk-pop-80s, techno, ambient | Living |
+| [`../presets/`](../presets/) | Built-in style cards (instant start): christmas, funk-pop-80s, lofi-coding, techno, ambient | Living |
 | [`../data/aliases.json`](../data/aliases.json) | Prompt → preset alias router (Swedish + English) | Living |
 
 ### Decisions
@@ -46,6 +46,9 @@ supersede them with a new one instead of editing history.
 | ADR | Title | Status |
 |---|---|---|
 | [0001](decisions/0001-ai-builder-workflow.md) | Adopt Ai-Builder agent workflow | Locked |
+| [0002](decisions/0002-stdlib-offline-render-slice1.md) | Stdlib offline render for Phase 1 slice 1 | Agreed direction |
+| [0003](decisions/0003-endless-pcm-pipe-playback.md) | Endless PCM pipe playback for Phase 1 slice 2 | Agreed direction |
+| [0004](decisions/0004-tui-live-controls-load-meter.md) | TUI live controls + load meter for Phase 1 slice 3 | Agreed direction |
 
 ### Operations
 
@@ -82,6 +85,9 @@ docs/                this knowledge base
 schema/              style card JSON schema
 presets/             built-in style cards
 data/                alias router
+src/chipflow/        Phase 1 slices 1–3 stdlib engine (composer, audio, streamer, tui, export, CLI)
+tests/               stdlib unittest suite (run by tools/verify.sh)
+chipflow             repo-root launcher (sets PYTHONPATH=src)
 tools/               verify script and project tools
 ```
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Project verification gate for chipflow. Exits non-zero on any failure.
 # Validates schema/stylecard.schema.json, presets/*.json and data/aliases.json
-# using only the Python standard library (no third-party dependencies).
+# using only the Python standard library (no third-party dependencies), then
+# runs the stdlib unittest suite under tests/.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
@@ -194,3 +195,5 @@ if errors:
 
 print("chipflow asset verification passed.")
 PY
+
+PYTHONPATH=src python3 -m unittest discover -s tests -v

@@ -6,6 +6,19 @@ music engine. It is a small JSON object constrained by
 never writes notes, code or audio — only a card (or a patch to one) from a
 fixed vocabulary.
 
+> **Slice 1–3 scope note:** The schema and vocabulary below are the full
+> target. The current engine implements a strict subset: 4/4 meter,
+> `major`/`minor`/`dorian` scales, the preset chord symbols, channel roles,
+> palettes, and section bars divisible by 4. Supported idioms now include the
+> slice-2 lo-fi vocabulary (`pentatonic-riff`, `walking`, `boom-bap`,
+> `block-chords`, plus `triangle`/`shaker` palette assets). Slice 3 adds live
+> TUI control edits (Tempo/Key/Scale/Complexity) validated as full style cards
+> through the same `card_with` rules; schema enums and the engine subset are
+> unchanged. Everything else fails fast with `StyleCardError`. See
+> [ADR 0002](decisions/0002-stdlib-offline-render-slice1.md),
+> [ADR 0003](decisions/0003-endless-pcm-pipe-playback.md) and
+> [ADR 0004](decisions/0004-tui-live-controls-load-meter.md).
+
 ## Why a fixed vocabulary
 
 - A 1.7–2B model can reliably pick from enumerated values; it cannot be
@@ -105,6 +118,18 @@ The LLM maps artist names to the closest vocabulary combination; for example
 "Michael Jackson" → `genre: funk-pop`, `bass: octave-funk`, `chords:
 offbeat-stabs`, `melody: syncopated-hook`, `drums: 4otf`, ~115–125 BPM,
 funk-pop progressions.
+
+### `lofi-coding` (coding radio)
+
+[`presets/lofi-coding.json`](../presets/lofi-coding.json) is the slice-2
+"Lo-fi coding-radio 24/7" preset: 84 BPM, D dorian, `i–IV–VII–III` /
+`i–VII–IV–i` progressions, channels `lead/chords/bass/drums`, styles
+`pentatonic-riff` + `block-chords` + `walking` + `boom-bap`, palette `triangle`
+/ `warm_pad` / `tri_bass` / `soft_kick` / `snare1` / `hat1` / `shaker`, swing
+0.22 and mellow energy/density. Start it endlessly with
+`./chipflow play --preset lofi-coding`; its Swedish/English alias terms
+("lofi", "lo-fi", "chillhop", "kodmusik", "study beats", …) are in
+`data/aliases.json` for the future alias router.
 
 ## Prompt → card flow
 

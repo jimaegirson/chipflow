@@ -11,10 +11,10 @@ Context loss is the main technical risk. Everything that matters must live in
 | Thing | Value |
 |---|---|
 | Project | chipflow |
-| Stack | Design phase (v0.0.0). Planned: Python 3.12 + `numpy` + `sounddevice`; llama.cpp / GGUF local director (default Gemma 4 E2B); terminal TUI (Textual or plain ANSI — TBD); ProTracker `.mod` / WAV export. No runtime code yet. |
-| Verify gate | `./tools/verify.sh` — stdlib Python validation of schema, presets and aliases |
-| Test command | `./tools/verify.sh` (pytest added with Phase 1 code) |
-| Build/run command | `python -m chipflow` (planned, not implemented yet) |
+| Stack | Phase 1 slices 1–3 prototype (v0.0.0). Stdlib-only engine under `src/chipflow/`: style-card loader/validator + `card_with` edits, deterministic composer (incl. lo-fi idioms), synthesized 8-bit sample bank, Paula-style offline mixer, WAV export, `render` CLI, endless raw-PCM `play` streaming via bounded producer thread to `pw-cat`/`aplay` with dynamic card commit/flush/rollback + stats snapshot, and a stdlib `curses` `tui` with Tempo/Key/Scale/Complexity live controls at the next 4-bar pattern boundary plus a 1 Hz CPU/RAM/audio+mix load meter, 80x24 size notice/resize, ASCII-safe English and UTF-8 Swedish fallback (sv/en `i18n.py` catalogue). Five presets incl. `lofi-coding`. Planned for later: Python 3.12 + `numpy` + `sounddevice` realtime audio, llama.cpp / GGUF local director (default Gemma 4 E2B), alias router, TUI extras (prompt/pause/next/save), ProTracker `.mod` export. |
+| Verify gate | `./tools/verify.sh` — stdlib validation of schema, presets and aliases + stdlib unittest suite |
+| Test command | `./tools/verify.sh`; targeted: `PYTHONPATH=src python3 -m unittest discover -s tests -v` |
+| Build/run command | `./chipflow render --preset <name> --seed 1 --bars 8 --out out/<name>.wav [--play]`; `./chipflow play --preset lofi-coding [--seed 1] [--patterns N]`; `./chipflow tui --preset lofi-coding [--seed N] [--lang sv|en]` (or `PYTHONPATH=src python3 -m chipflow ...`) |
 | Secrets / never read or commit | `.env`, `.env.*`, API tokens/keys, `*.gguf`, `models/`, generated audio (`out/`, `*.wav`, `*.mod`, `*.xm`, `*.it`, `*.s3m`) |
 | Human gates | `git push`, destructive commands, new dependencies, locked-ADR changes, content publication, release builds |
 | Reply language | Swedish unless the owner writes English |
@@ -85,7 +85,7 @@ Mandatory. A session that changes code but not docs is an incomplete session.
 - **Instrumental and legally clean:** no vocals or lyrics; "inspired by
   <artist>" maps to the style vocabulary and must be presented as
   instrumental/style-inspired only. Samples come from the project's own
-  synthesis script, never copied copyrighted audio.
+  synthesis code, never copied copyrighted audio.
 - **Swedish and English prompts** are first-class. The alias router
   ([`data/aliases.json`](data/aliases.json)) resolves common prompts
   case-insensitively with zero latency before any LLM call.
@@ -93,7 +93,11 @@ Mandatory. A session that changes code but not docs is an incomplete session.
   only).
 - Do not silently add features, presets, dependencies or product scope.
 - Phase 0 (target-laptop benchmarks) comes before Phase 1 code unless the
-  owner explicitly approves starting implementation earlier.
+  owner explicitly approves starting implementation earlier. Phase 1 slices
+  1–3 (stdlib offline prototype, raw-PCM pipe endless play, and the stdlib
+  curses live-controls + load-meter TUI) were explicitly approved before
+  Phase 0; L460 benchmarks and realtime `numpy`/`sounddevice` remain
+  unverified.
 
 ### Code
 - Follow the planned folder structure and architecture in
@@ -125,26 +129,47 @@ Mandatory. A session that changes code but not docs is an incomplete session.
 | Thing | Where |
 |---|---|
 | Project | `/home/aegirson/Projects/chipflow` |
-| Toolchain | Python 3.14.10 (`python3`), git; target runtime is Python 3.12 + `numpy` + `sounddevice` (Phase 0/1) |
-| LLM runtime | llama.cpp / GGUF planned for Phase 0 (not set up in this repo yet) |
-| Verify gate | `./tools/verify.sh` (stdlib Python asset validation) |
-| Build/test | `./tools/verify.sh`; `python -m chipflow` is planned and not implemented yet |
+| Toolchain | Python 3.14.10 (`python3`), standard-library `curses` available on this dev machine, git; target runtime is Python 3.12; slices 1–3 and the gate are stdlib only (no `numpy`/`sounddevice` yet) |
+| LLM runtime | llama.cpp / GGUF planned for Phase 2 (not set up in this repo yet) |
+| Verify gate | `./tools/verify.sh` (stdlib asset validation + `PYTHONPATH=src python3 -m unittest discover -s tests -v`) |
+| Build/test | `./chipflow render ...`, `./chipflow play --preset lofi-coding ...`, `./chipflow tui --preset lofi-coding ...` (or `PYTHONPATH=src python3 -m chipflow ...`); `./tools/verify.sh` |
 
 ---
 
 ## Traps that have already bitten us
 
-- This machine has Python 3.14.10 and no `jsonschema` package; the target
-  L460 runtime is Python 3.12. `tools/verify.sh` therefore uses a stdlib-only
-  validator covering the JSON Schema subset used by
-  `schema/stylecard.schema.json`. Do not add a dependency just for the gate
+- This machine has Python 3.14.10 and no `jsonschema`, `numpy` or
+  `sounddevice` packages; the target L460 runtime is Python 3.12. Slices 1–3
+  and `tools/verify.sh` therefore use stdlib only, including a validator
+  covering the JSON Schema subset used by `schema/stylecard.schema.json` and
+  the unittest suite. Do not add a dependency just for the gate or slices
   without owner approval.
 - The design roadmap is `docs/roadmap.md` (lowercase). Do not create a second
   `docs/ROADMAP.md`; keep this filename to match README and design-doc links.
-- The repo is still v0.0.0 (design phase). Do not assume `src/`, tests or
-  `python -m chipflow` exist until Phase 1 adds them.
+- Phase 1 slices 1–3 exist: `src/chipflow/`, `tests/` and the `./chipflow`
+  repo-root launcher. `python3 -m chipflow` from the repo root needs
+  `PYTHONPATH=src` or the launcher. `render --play` hands a rendered WAV to
+  `pw-play`/`aplay`; `play` streams endless raw PCM to `pw-cat`/`aplay` stdin
+  via a bounded producer-thread queue (`audio/streamer.py`, unchanged generic
+  path). `tui` is a stdlib `curses` screen (`src/chipflow/tui/`) using the
+  same streamer's optional card source (`request_card`/`cancel_pending_card`)
+  and thread-safe `stats_snapshot()`; pending validated cards commit at the
+  next 64-row pattern boundary, flushing queued unsent old-card patterns, and
+  a failed new-card build rolls back without dropping the old queue. TUI copy
+  and runtime/dispatch errors live only in `i18n.py` (sv/en parity; English is
+  ASCII-safe, Swedish falls back to English on non-UTF-8 terminals); argparse
+  CLI help stays English. Non-TTY/invalid-player errors exit non-zero without
+  tracebacks; terminals under 80x24 show a localized notice and resize
+  redraws. Meter providers are injectable so tests do not depend on `/proc` or
+  real timing; missing sources render `n/a` or `Meter n/a`. Interactive curses
+  audio/visual smoke on a real terminal (PTY smoke with fake player passed),
+  TUI extras (prompt/pause/next/save), director/LLM, alias router, realtime
+  `sounddevice` callback and `.mod` export are still planned/not implemented
+  or pending owner verification; L460 budgets remain unverified.
 - `presets/`, `schema/` and `data/aliases.json` are the current source of
-  truth for the style vocabulary; `docs/style-card.md` explains it.
+  truth for the style vocabulary; `docs/style-card.md` explains it. The engine
+  supports a strict subset (4/4, major/minor/dorian, preset chords/styles
+  incl. slice-2 lo-fi idioms) and fails fast for the rest; see ADR 0002/0003.
 
 ---
 

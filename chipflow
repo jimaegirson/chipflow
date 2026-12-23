@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Repo-root launcher: resolves the repo root and runs the stdlib package.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec env PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}" python3 -m chipflow "$@"
