@@ -62,8 +62,8 @@ Current phase: **Phase 1 slices 1–3 prototype — stdlib engine + endless raw-
   `--lang sv`) and long-run lo-fi listening feedback → tune quality; write
   the quality contract (`docs/music-quality.md`; brief drafted, owner
   approval pending).
-- Slices 1–3 committed and pushed to GitHub (owner requested GitHub updated
-  before reinstalling the computer) — see session log for commit SHA.
+- Slices 1–3 committed (`55bcf94`) and pushed to `origin/main` (owner
+  requested GitHub updated before reinstalling the computer).
 
 ---
 

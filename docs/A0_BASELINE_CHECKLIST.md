@@ -3,9 +3,9 @@
 Run this before any feature work. Record exact evidence.
 
 **Evidence 2026-12-23 (refreshed after Phase 1 slice 3):** git base commit
-`c57c30f` (initial design), prior HEAD `3ae39bf` (Ai-Builder workflow) with
-Phase 1 slices 1–3 committed and pushed to `origin/main` on owner request
-before a computer reinstall (see git log); stdlib prototype exists
+`c57c30f` (initial design), HEAD `55bcf94` (Phase 1 slices 1–3, preceded by
+`3ae39bf` Ai-Builder workflow) committed and pushed to `origin/main` on owner
+request before a computer reinstall; stdlib prototype exists
 (`src/chipflow/`, `tests/`, repo-root `./chipflow` launcher); `./tools/verify.sh`
 exits 0 and runs schema/preset/alias validation plus the 186-test stdlib unittest suite
 on Python 3.14.10 (dev machine); all 5 presets (incl. `lofi-coding`) render
@@ -49,7 +49,7 @@ curses TUI.
 
 ## Repo truth
 
-- [x] `git status` clean on `main` at baseline (bootstrap commit local; nothing pushed)
+- [x] `git status` clean on `main` at baseline (`HEAD` pushed to `origin/main`)
 - [x] `./tools/verify.sh` exits 0 (asset validation + unittest suite)
 - [x] Validator clean; stdlib runtime tests exist and pass (`tests/`, run by gate)
 - [x] All language/parity tests pass (if applicable) — sv/en catalogue key and

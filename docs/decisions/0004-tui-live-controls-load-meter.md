@@ -25,8 +25,8 @@ Implement Phase 1 slice 3 with standard-library Python only:
   reverse/bold attributes (not colour only). Terminal size is re-read every
   frame, `KEY_RESIZE` triggers a redraw, and terminals smaller than 80x24 show
   a localized short notice with the current WxH instead of silently clipping.
-  Drawing clips to width-1 and strips trailing padding so writing the
-  bottom-right cell of an exact 80x24 terminal cannot fail. If stdin or stdout
+  Drawing clips only the last row's final column and strips trailing padding
+  so writing the bottom-right cell of an exact 80x24 terminal cannot fail. If stdin or stdout
   is not a TTY, print a clear localized stderr error and exit non-zero without
   a traceback; TUI dispatch errors (unknown preset, unavailable curses) are
   localized too, while argparse-generated CLI help/usage remains English.
