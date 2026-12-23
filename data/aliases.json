@@ -1,0 +1,37 @@
+{
+  "description": "Prompt -> preset alias router. Checked case-insensitively as whole-word/substring matches BEFORE any LLM call, so common Swedish and English prompts resolve with zero latency and zero tokens. The LLM director handles everything not listed here.",
+  "aliases": [
+    {
+      "preset": "christmas",
+      "terms": [
+        "christmas", "xmas", "holiday", "jul", "julmusik", "julstämning",
+        "julsång", "julklapp", "tomte", "klappar", "snö", "winter wonderland"
+      ]
+    },
+    {
+      "preset": "funk-pop-80s",
+      "terms": [
+        "michael jackson", "michael jackson-inspired", "mj", "king of pop",
+        "funk", "funk-pop", "funkpop", "80s funk", "quincy jones",
+        "billie jean", "beat it", "thriller"
+      ]
+    },
+    {
+      "preset": "techno",
+      "terms": [
+        "techno", "tekno", "acid", "rave", "club", "klubb", "hard techno"
+      ]
+    },
+    {
+      "preset": "ambient",
+      "terms": [
+        "ambient", "chill", "drone", "relax", "sömn", "sleep", "space", "rymden"
+      ]
+    }
+  ],
+  "notes": [
+    "Longer terms should be preferred over shorter substrings when matching.",
+    "A match only selects the starting preset; the LLM may still refine the card afterwards if the prompt contains more detail (for example 'christmas but slower and darker').",
+    "Keep entries lower-case; matching is done on lower-cased, accent-folded prompt text."
+  ]
+}

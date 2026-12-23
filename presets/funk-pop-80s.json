@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "title": "Funk-Pop 80s",
+  "genre": "funk-pop",
+  "influences": ["80s funk-pop", "mj-inspired groove", "quincy jones"],
+  "tempo_bpm": 118,
+  "meter": "4/4",
+  "key": "F#",
+  "scale": "minor",
+  "progression": [
+    ["i", "VI", "III", "VII"],
+    ["i", "iv", "VI", "V7"]
+  ],
+  "channels": {
+    "ch1": "lead",
+    "ch2": "chords",
+    "ch3": "bass",
+    "ch4": "drums"
+  },
+  "styles": {
+    "melody": "syncopated-hook",
+    "bass": "octave-funk",
+    "drums": "4otf",
+    "chords": "offbeat-stabs"
+  },
+  "palette": {
+    "lead": "pulse25",
+    "chords": "organ",
+    "bass": "saw_bass",
+    "drums_kick": "kick1",
+    "drums_snare": "snare1",
+    "drums_hat": "hat2",
+    "noise": "noise_hit"
+  },
+  "feel": {
+    "swing": 0.12,
+    "density": 0.72,
+    "energy": 0.85,
+    "brightness": 0.7
+  },
+  "sections": [
+    { "name": "intro", "bars": 4, "energy": 0.5 },
+    { "name": "A", "bars": 8, "energy": 0.8 },
+    { "name": "A'", "bars": 8, "energy": 0.88 },
+    { "name": "B", "bars": 8, "energy": 0.92 },
+    { "name": "A''", "bars": 8, "energy": 0.85 },
+    { "name": "outro", "bars": 4, "energy": 0.45 }
+  ]
+}

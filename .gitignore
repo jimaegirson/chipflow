@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Models & binaries (never commit weights)
+*.gguf
+models/
+
+# Generated media
+out/
+*.wav
+*.mp3
+*.mod
+*.xm
+*.it
+*.s3m
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/

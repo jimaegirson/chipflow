@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "title": "Chip Techno",
+  "genre": "techno",
+  "influences": ["acid", "club"],
+  "tempo_bpm": 132,
+  "meter": "4/4",
+  "key": "A",
+  "scale": "minor",
+  "progression": [
+    ["i", "VI", "III", "VII"]
+  ],
+  "channels": {
+    "ch1": "lead",
+    "ch2": "arp",
+    "ch3": "bass",
+    "ch4": "drums"
+  },
+  "styles": {
+    "melody": "arp-lead",
+    "bass": "driving-8ths",
+    "drums": "4otf",
+    "arp": "pluck-arp"
+  },
+  "palette": {
+    "lead": "saw",
+    "arp": "pluck",
+    "bass": "saw_bass",
+    "drums_kick": "kick1",
+    "drums_snare": "snare2",
+    "drums_hat": "open_hat",
+    "noise": "noise_hit"
+  },
+  "feel": {
+    "swing": 0.0,
+    "density": 0.8,
+    "energy": 0.9,
+    "brightness": 0.65
+  },
+  "sections": [
+    { "name": "intro", "bars": 4, "energy": 0.5 },
+    { "name": "A", "bars": 8, "energy": 0.75 },
+    { "name": "A'", "bars": 8, "energy": 0.85 },
+    { "name": "B", "bars": 8, "energy": 0.92 },
+    { "name": "break", "bars": 4, "energy": 0.4 },
+    { "name": "A''", "bars": 8, "energy": 0.88 },
+    { "name": "outro", "bars": 4, "energy": 0.4 }
+  ]
+}

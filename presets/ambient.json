@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "title": "Chip Ambient",
+  "genre": "ambient",
+  "influences": ["drift", "night"],
+  "tempo_bpm": 70,
+  "meter": "4/4",
+  "key": "D",
+  "scale": "dorian",
+  "progression": [
+    ["i", "IV"],
+    ["i", "VII"]
+  ],
+  "channels": {
+    "ch1": "pad",
+    "ch2": "lead",
+    "ch3": "bass",
+    "ch4": "rest"
+  },
+  "styles": {
+    "melody": "ambient-drift",
+    "bass": "sub-drone",
+    "drums": "none",
+    "chords": "pad-swell"
+  },
+  "palette": {
+    "lead": "sine",
+    "chords": "warm_pad",
+    "bass": "sub_sine",
+    "drums_kick": "soft_kick",
+    "drums_snare": "rim",
+    "drums_hat": "hat1",
+    "noise": "noise_hit"
+  },
+  "feel": {
+    "swing": 0.0,
+    "density": 0.35,
+    "energy": 0.3,
+    "brightness": 0.4
+  },
+  "sections": [
+    { "name": "intro", "bars": 8, "energy": 0.2 },
+    { "name": "A", "bars": 16, "energy": 0.35 },
+    { "name": "B", "bars": 16, "energy": 0.45 },
+    { "name": "A'", "bars": 16, "energy": 0.3 },
+    { "name": "outro", "bars": 8, "energy": 0.2 }
+  ]
+}
